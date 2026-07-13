@@ -1,0 +1,47 @@
+name: Examples
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  schedule:
+    # Catches breakage from changes on Chronomap's main branch even if
+    # nobody touches this repo — runs weekly, Monday 06:00 UTC.
+    - cron: '0 6 * * 1'
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Set up Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install requirements (chronomap from the main repo's main branch)
+        run: pip install -r requirements-dev.txt
+
+      - name: Run example smoke tests
+        run: pytest tests/ -v
+
+  lint:
+    name: Formatting (black)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Set up Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install black
+        run: pip install black>=23.0
+
+      - name: Check formatting
+        run: black --check .

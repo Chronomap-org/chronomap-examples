@@ -1,0 +1,3 @@
+# Once chronomap is published to PyPI, replace the line below with:
+#   chronomap[pandas]>=3.0.0
+chronomap[pandas] @ git+https://github.com/Chronomap-org/Chronomap.git@main
