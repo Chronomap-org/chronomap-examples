@@ -1,0 +1,45 @@
+# Canonical label set for every repo in the Chronomap-org organization.
+# Synced automatically by .github/workflows/sync-labels.yml whenever this
+# file changes on main. To add/rename/remove a label everywhere, edit
+# this file — don't hand-edit labels in individual repos, they'll just
+# get overwritten (or drift) on the next sync.
+
+- name: bug
+  color: "d73a4a"
+  description: Something isn't working as documented
+
+- name: enhancement
+  color: "a2eeef"
+  description: New feature or request
+
+- name: documentation
+  color: "0075ca"
+  description: Improvements or additions to docs
+
+- name: good-first-issue
+  color: "7057ff"
+  description: Small, well-scoped, good for a first contribution
+
+- name: question
+  color: "d876e3"
+  description: General question, not a bug or feature request
+
+- name: dependencies
+  color: "0366d6"
+  description: Dependency version bumps (usually from Dependabot)
+
+- name: python
+  color: "2b67c6"
+  description: Pull requests that update Python code
+
+- name: github_actions
+  color: "000000"
+  description: Pull requests that update GitHub Actions workflows
+
+- name: wontfix
+  color: "ffffff"
+  description: This will not be worked on
+
+- name: duplicate
+  color: "cfd3d7"
+  description: This issue or PR already exists elsewhere
